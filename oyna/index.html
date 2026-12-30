@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>Yanık Software</title>
+<style>html{height:100%;background:#5170ff}body{margin:0;min-height:100%;display:grid;place-items:center;color:#fff;font:500 18px/1.5 system-ui,sans-serif;text-align:center}p{padding:24px;margin:0}</style>
+</head><body><p id="d">Yükleniyor…</p>
+<script>
+(async()=>{
+  const yaz=t=>document.getElementById('d').textContent=t;
+  const anahtar=location.hash.slice(1);
+  if(!anahtar)return yaz('Bu sayfa yalnız davet bağlantısıyla açılır.');
+  let veri;
+  try{const r=await fetch('veri.bin');if(!r.ok)throw 0;veri=new Uint8Array(await r.arrayBuffer())}
+  catch{return yaz('Yüklenemedi. Bağlantını kontrol edip sayfayı yenile.')}
+  try{
+    const k=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',new TextEncoder().encode(anahtar)),'AES-GCM',false,['decrypt']);
+    const h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:veri.slice(0,12)},k,veri.slice(12)));
+    document.open();document.write(h);document.close();
+  }catch{yaz('Bağlantı eksik ya da hatalı. Sana gönderilen bağlantının tamamını aç.')}
+})();
+</script></body></html>
