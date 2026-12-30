@@ -1,0 +1,1 @@
+import{n,t}from"./app-DvZ27N5z.js";import{t as e}from"./Logo-Fe8bPZ8D.js";var r=t();function i(){return r.jsxs(`main`,{className:`lost`,children:[r.jsx(n,{title:`Sayfa bulunamadı | Yanık Software`}),r.jsx(e,{className:`top-logo`}),r.jsx(`h1`,{children:`Bu adreste bir sayfa yok`}),r.jsx(`a`,{className:`btn`,href:`/`,children:`Ana sayfaya dön`})]})}export{i as default};
